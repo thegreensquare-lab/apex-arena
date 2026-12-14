@@ -659,13 +659,13 @@
       <input id="username-input" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Pick a name" style="width:190px;padding:7px 10px;border-radius:6px;border:2px solid rgba(255,255,255,.25);background:rgba(8,11,16,.6);color:#fff;font:700 15px sans-serif">
     </div>
     <h1>APEX <span class="accent">ARENA</span></h1>
-    <p class="tag">Open-world arena — pick from different fighters. Each one has their own main attack, four abilities and an ultimate you charge up by landing hits. Jump into four modes — Dummy to practice, VS Bot for a real duel, Hunting out in the wild, or 1V1V1, where two bots fight you and each other — and you can even just Spectate a 1V1V1 and watch the bots battle it out. Every run lands on a random map — Grassy Hills, Shattered Badlands, Skyreach Mountains, Hollow Caverns, Ember Crater, Lake Country, Frostspire or Magma Fields — and RESET MAP re-rolls the map too. The world takes real damage: cuts slice through trees and stone, blasts leave craters, and it all stays scarred until you hit RESET MAP. You play in first person, but your body is right there — look down and you'll see your chest, arms and legs moving with you.</p>
+    <p class="tag">Open-world arena — pick from different fighters. Each one has their own main attack, four abilities and an ultimate you charge up by landing hits. Jump into four modes — Dummy to practice, 1v1 for a real duel, Hunting out in the wild, or 1V1V1, where two bots fight you and each other — and you can even just Spectate a 1V1V1 and watch the bots battle it out. Every run lands on a random map — Grassy Hills, Shattered Badlands, Skyreach Mountains, Hollow Caverns, Ember Crater, Lake Country, Frostspire or Magma Fields — and RESET MAP re-rolls the map too. The world takes real damage: cuts slice through trees and stone, blasts leave craters, and it all stays scarred until you hit RESET MAP. You play in first person, but your body is right there — look down and you'll see your chest, arms and legs moving with you.</p>
     <p id="mapline">MAP · GRASSY HILLS</p>
     <div class="controls">
       <span><b>W A S D</b></span><span>Move</span>
       <span><b>W</b> (double-tap)</span><span>Sprint — double-tap W to start, let go of W to stop. Sprint in water to SWIM (Minecraft-style): you glide at the surface, aim up or down to climb or dive</span>
       <span><b>Arrow Keys</b></span><span>Look around</span>
-      <span><b>HP</b></span><span>You have 1000 HP, shown top-left. Plenty can hurt you: wolves, the bots in VS Bot and 1V1V1, standing in lava, drowning once your breath runs out, and fall damage — hard landings hurt based on how fast you hit the ground, while a slow set-down, a last-second jump or a dragon landing stays safe. Drop to 0 and you respawn. The training dummy is different: it never dies, it flashes red when hit, pops the damage number over its head, and keeps a running total in the HUD.</span>
+      <span><b>HP</b></span><span>You have 1000 HP, shown top-left. Plenty can hurt you: wolves, the bots in 1v1, 1v1v1 and 2v2, standing in lava, drowning once your breath runs out, and fall damage — hard landings hurt based on how fast you hit the ground, while a slow set-down, a last-second jump or a dragon landing stays safe. Drop to 0 and you respawn. The training dummy is different: it never dies, it flashes red when hit, pops the damage number over its head, and keeps a running total in the HUD.</span>
       <span><b>Right Shift</b></span><span>Main Attack</span>
       <span><b>Left Shift</b></span><span>Crouch — in deep water, hold to dive down</span>
       <span><b>E</b></span><span>Ability 1</span>
@@ -728,28 +728,28 @@
       <div class="chargrid">
         <button class="charcard modecard sel" id="mode-dummy" type="button">
           <div class="cname">DUMMY MODE</div>
-          <div class="cdesc">The training dummy in an open world — practice your abilities.</div>
+          <div class="cdesc">Practice on a training dummy that can never be destroyed. Try every ability and see how much damage you deal.</div>
         </button>
         <button class="charcard modecard" id="mode-bot" type="button">
-          <div class="cname">VS BOT MODE</div>
-          <div class="cdesc">Duel one bot with its full kit, smart ability use and 1000 HP — pick your opponent below, or leave it on Random. No dummy, no animals.</div>
+          <div class="cname">1V1 MODE</div>
+          <div class="cdesc">A one-on-one fight. Pick who you face and how good they are below.</div>
         </button>
         <button class="charcard modecard" id="mode-hunt" type="button">
           <div class="cname">HUNTING MODE</div>
-          <div class="cdesc">Deer roam and flee when hit (500 HP). Wolves (300 HP) charge and bite you for 25 when hit. Birds and rabbits are out there too — and how many of each animal you get depends on the map. Health bars overhead.</div>
+          <div class="cdesc">Hunt deer, rabbits and birds across the map — but watch out, wolves bite back. Bring up to 3 partners on your team.</div>
         </button>
         <button class="charcard modecard" id="mode-duo" type="button">
           <div class="cname">2V2 MODE</div>
-          <div class="cdesc">BLUE TEAM (you + an ally bot) against RED TEAM (two enemy bots). Pick every bot's character and level below, and turn friendly fire on or off.</div>
+          <div class="cdesc">Blue team (you + an ally) against red team. Set up all three other fighters below and turn friendly fire on or off.</div>
         </button>
         <button class="charcard modecard" id="mode-ffa" type="button">
           <div class="cname">1V1V1 MODE</div>
-          <div class="cdesc">You + TWO bots — everyone fights everyone. Set each bot's character and level below, or tick Spectate and just fly around and watch them fight.</div>
+          <div class="cdesc">A three-way fight where everyone is against everyone. Set up both other fighters below, or tick Spectate and just watch.</div>
         </button>
       </div>
     </div>
     <div class="charpick" id="panel-vsbot" style="display:none">
-      <div class="label">VS BOT SETUP — pick your opponent, then press PLAY</div>
+      <div class="label">1V1 SETUP — pick your opponent, then press PLAY</div>
       <div class="setuppanel">
         <div class="setuprow">
           <label class="setupfield"><span class="flabel">OPPONENT IS A</span>
