@@ -78,6 +78,10 @@ function leaveRoom(c) {
     }
     rooms.delete(c.id);
   } else {
+    if (c.name) {
+      if (!r.ghosts) r.ghosts = new Map();
+      r.ghosts.set(c.name.toLowerCase(), Date.now()); // they can rejoin for 2 minutes
+    }
     for (const m of members(r)) send(m, { t: "left", id: c.id, name: c.name });
     sendLobby(r);
   }
@@ -107,6 +111,32 @@ wss.on("connection", (ws) => {
         send(c, { t: "welcome", id: c.id, name: c.name });
         broadcastOnline();
         if (c.room) sendLobby(rooms.get(c.room));
+        else {
+          // REJOIN: someone who dropped out of a match in the last 2 minutes goes straight back in
+          const key = c.name.toLowerCase();
+          for (const r of rooms.values()) {
+            const when = r.ghosts && r.ghosts.get(key);
+            if (when && Date.now() - when < 120000) {
+              r.ghosts.delete(key);
+              r.members.add(c.id);
+              c.room = r.host;
+              const host = clients.get(r.host);
+              send(c, { t: "joined", host: r.host, hostName: host ? host.name : "" });
+              send(host, { t: "rejoined", id: c.id, name: c.name });
+              sendLobby(r);
+              break;
+            }
+          }
+        }
+        break;
+      }
+      case "ping":
+        send(c, { t: "pong", c: m.c });
+        break;
+      case "startTo": {
+        const r = rooms.get(c.id);
+        const to = clients.get(m.to);
+        if (r && to && r.members.has(to.id)) send(to, { t: "start", cfg: m.cfg });
         break;
       }
       case "invite": {
